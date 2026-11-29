@@ -172,8 +172,9 @@ export async function POST(request: Request) {
     comment,
     tags: ["Новый сайт", "Проект: Open Pool", formName, `Канал: ${sourceClass.channel}`, `Источник: ${sourceClass.source}`, text(attribution.utmSource, 80)].filter(Boolean).join(","),
   });
-  const sessionId = text(calltouch.sessionId, 100);
-  if (sessionId) body.set("sessionId", sessionId);
+  // Calltouch берёт источник заявки из своей сессии. Без неё заявка всё равно регистрируется.
+  const sessionId = text(calltouch.sessionId, 30);
+  if (/^\d+$/.test(sessionId)) body.set("sessionId", sessionId);
 
   async function deliverLead() {
     try {

@@ -23,7 +23,7 @@ type LeadPayload = {
 
 declare global {
   interface Window {
-    ct?: (method: string, modId: string) => CalltouchParams | undefined;
+    ct?: (method: string, modId: string) => unknown;
     ym?: (counterId: number, method: string, goal: string, params?: Record<string, unknown>) => void;
     dataLayer?: Record<string, unknown>[];
   }
@@ -86,17 +86,26 @@ function readAttribution() {
   };
 }
 
-async function getCalltouchParams() {
-  for (let attempt = 0; attempt < 8; attempt += 1) {
+function pickCalltouchParams(value: unknown): CalltouchParams | undefined {
+  const list = Array.isArray(value) ? value : [value];
+  return list.find((item): item is CalltouchParams =>
+    Boolean(item && typeof item === "object" && (item as CalltouchParams).sessionId));
+}
+
+// sessionId Calltouch: ct('calltracking_params', mod_id), если трекер не ответил, кука _ct_session_id.
+// Нет ни того, ни другого — заявка уходит без sessionId, как раньше.
+async function getCalltouchParams(): Promise<CalltouchParams> {
+  for (let attempt = 0; attempt < 12; attempt += 1) {
     try {
-      const params = window.ct?.("calltracking_params", CALLTOUCH_MOD_ID);
-      if (params?.sessionId) return params;
+      const params = pickCalltouchParams(window.ct?.("calltracking_params", CALLTOUCH_MOD_ID));
+      if (params) return params;
     } catch {
       // The tracker may still be loading. Attribution data is also sent separately.
     }
     await new Promise((resolve) => window.setTimeout(resolve, 125));
   }
-  return {};
+  const cookieSession = decodeURIComponent(readCookie("_ct_session_id")).trim();
+  return /^\d+$/.test(cookieSession) ? { sessionId: Number(cookieSession) } : {};
 }
 
 function trackResult(event: "lead_submit_success" | "lead_submit_error", formName: string, leadId?: string) {
