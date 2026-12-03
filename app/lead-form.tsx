@@ -128,6 +128,7 @@ export function LeadForm({
         details: Object.fromEntries([...utmFields, "page_url"].map((field) => [field, String(form.get(field) || "")]).filter(([, value]) => value)),
       });
       trackSiteEvent("form_submit", { interest: goal, form_name: formName, page_path: window.location.pathname });
+      window.LeadNudge?.markLead();
       setCompleted(true);
       setStatus(`Спасибо! Заявка${result.leadId ? ` № ${result.leadId}` : ""} у администратора, скоро перезвоним в часы работы. Он свяжется с вами по указанному телефону и уточнит условия посещения.`);
       requestAnimationFrame(() => statusRef.current?.focus());

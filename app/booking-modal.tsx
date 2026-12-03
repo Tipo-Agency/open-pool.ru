@@ -3,6 +3,7 @@
 import { KeyboardEvent, MouseEvent, useEffect, useRef, useState } from "react";
 import { LeadForm } from "./lead-form";
 import { BrandLogo } from "./brand-logo";
+import { trackSiteEvent } from "./analytics-client";
 
 export function BookingModal() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -27,6 +28,29 @@ export function BookingModal() {
     };
     document.addEventListener("click", openDialog);
     return () => document.removeEventListener("click", openDialog);
+  }, []);
+
+  // Всплывающая заявка (общий модуль public/lead-nudge.js): через 25 с на сайте или при уходе
+  // открывает это же окно. В заявке форма «Всплывающее окно», цель popup_open.
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "/lead-nudge.js?v=1";
+    script.async = true;
+    script.onload = () => window.LeadNudge?.init({
+      open: () => {
+        lastTrigger.current = null;
+        setGoal("подбор абонемента");
+        setFormName("Всплывающее окно");
+        setSubmitLabel("Отправить заявку");
+        setHideGoal(false);
+        dialogRef.current?.showModal();
+      },
+      goal: (name) => trackSiteEvent(name, { form_name: "Всплывающее окно", page_path: window.location.pathname }),
+      busy: () => Boolean(document.querySelector(".cookie-notice")),
+      skip: /politika|oferta|pravila|soglas|spasibo|thank|404/i,
+    });
+    document.head.append(script);
+    return () => script.remove();
   }, []);
 
   function close(event?: MouseEvent<HTMLButtonElement>) {
