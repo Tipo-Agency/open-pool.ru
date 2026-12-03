@@ -9,9 +9,6 @@ declare global {
         goal?: (name: string) => void;
         busy?: () => boolean;
         skip?: RegExp;
-        delay?: number;
-        everyDays?: number;
-        scrollShare?: number;
       }) => void;
       markLead: () => void;
     };

@@ -34,7 +34,7 @@ export function BookingModal() {
   // открывает это же окно. В заявке форма «Всплывающее окно», цель popup_open.
   useEffect(() => {
     const script = document.createElement("script");
-    script.src = "/lead-nudge.js?v=1";
+    script.src = "/lead-nudge.js?v=2";
     script.async = true;
     script.onload = () => window.LeadNudge?.init({
       open: () => {
