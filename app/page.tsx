@@ -13,8 +13,8 @@ import { featuredTariff, parkingTerms } from "./pricing-data";
 import { createPageMetadata, SITE_URL } from "./seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Открытый бассейн в Хабаровске",
-  description: "Открытый бассейн в Хабаровске: 50 метров, вода +28 °C круглый год. 30 посещений с баней за 14 970 ₽: 499 ₽ за визит при полном использовании карты.",
+  title: "Открытый бассейн в Хабаровске: цены и часы работы",
+  description: "Бассейн в Хабаровске под открытым небом: 50 метров, 8 дорожек, вода +28 °C круглый год. Разовый визит с баней 1 500 ₽, по карте на 30 посещений 499 ₽.",
   path: "/",
 });
 
@@ -74,10 +74,19 @@ const localBusiness = {
   ],
 };
 
+const homeFaq = [
+  { q: "Сколько стоит бассейн в Хабаровске?", a: `Разовое посещение «Наутилуса» с баней стоит ${formatPoolPrice(poolOffer.singleVisitPrice)} ₽. В карте на ${poolOffer.visits} посещений за ${formatPoolPrice(poolOffer.totalPrice)} ₽ визит обходится в ${poolOfferVisitPrice} ₽, если использовать все посещения за ${poolOffer.days} дней. Безлимит на 90 дней стоит ${featuredTariff.price} ₽.` },
+  { q: "Бассейн работает зимой?", a: "Да, бассейн открыт круглый год. Вода около +28 °C и летом, и в мороз, после заплыва можно погреться в бане." },
+  { q: "Нужна ли справка в бассейн?", a: "Да, правила посещения требуют медицинскую справку с допуском в бассейн. С собой возьмите шапочку, купальный костюм, сланцы и полотенце." },
+  { q: "Можно ли прийти с ребёнком?", a: "Да. Дети от 7 до 14 лет плавают вместе с родителем или родственником того же пола, который умеет плавать. Подростки от 14 до 17 лет приходят сами до 20:00. Для 9–16 лет есть группы с тренером." },
+  { q: "Где находится открытый бассейн и как он работает?", a: `${site.city}, ${site.address}, центр города. ${site.hours}, без сезонного перерыва.` },
+];
+
 export default function Home() {
   return (
     <>
       <JsonLd data={localBusiness} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: homeFaq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) }} />
       <div className="home-page">
         <Header />
         <main>
@@ -90,6 +99,7 @@ export default function Home() {
             <div className="hero-stage">
               <div className="hero-index"><span>48°28′51″ с. ш.</span><span>Хабаровск</span><span>Будни 06:00-22:00 · Выходные 07:00-22:00</span></div>
               <h1>
+                <span className="hero-line-key">Открытый бассейн в Хабаровске</span>
                 <span className="hero-line hero-line-top">50 метров</span>
                 <span className="hero-line hero-line-accent">свободы</span>
                 <span className="hero-line hero-line-bottom">под открытым небом</span>
@@ -211,6 +221,18 @@ export default function Home() {
           <ArticleCards slugs={visitGuides} limit={6} />
           <a className="outline-button" href="/blog">Все статьи</a>
         </section>
+
+        <section className="comparison-note home-about-pool">
+          <h2>Бассейн в центре Хабаровска</h2>
+          <div>
+            <p><strong>50 метров и 8 дорожек.</strong> «Наутилус» на Советской, 1 к4 подходит и для спокойного заплыва, и для длинных тренировок. <a href="/basseyn-50-metrov-habarovsk">Подробнее о 50-метровой дорожке</a>.</p>
+            <p><strong>Поплавать самому.</strong> Выберите <a href="/uslugi/razovoe-poseshchenie">разовое посещение</a>, <a href="/uslugi/abonementy">абонемент в бассейн</a> или <a href="/uslugi/svobodnoe-plavanie">свободное плавание</a> по безлимитной карте. Все тарифы собраны на странице <a href="/ceny">цен</a>.</p>
+            <p><strong>Заниматься с тренером.</strong> Есть <a href="/uslugi/obuchenie-plavaniyu-vzroslyh">обучение плаванию для взрослых</a>, <a href="/uslugi/plavanie-dlya-detey">детское плавание с 9 лет</a> и <a href="/uslugi/akvaaerobika">аквааэробика</a>.</p>
+            <p><strong>Погреться после воды.</strong> На территории работает <a href="/uslugi/banya-i-sauna">баня с бассейном</a>, а <a href="/otkrytyy-basseyn-zimoy">зимой</a> плавать под открытым небом особенно красиво.</p>
+          </div>
+        </section>
+
+        <section className="faq-section home-faq"><div><span className="section-kicker">Короткие ответы</span><h2>Частые вопросы</h2></div><div>{homeFaq.map((item) => <details key={item.q}><summary>{item.q}<span>+</span></summary><p>{item.a}</p></details>)}</div></section>
 
         <section className="contact-band">
           <div><span className="section-kicker">Мы в центре Хабаровска</span><h2>Советская, 1 к4</h2><p>{site.hours}</p><div className="hero-actions"><a className="button button-lime" href="https://yandex.ru/maps/?text=Хабаровск%2C%20Советская%201%20к4">Построить маршрут</a><a className="text-link light-link" href={`tel:${site.phoneHref}`}>{site.phone} <span>→</span></a></div></div>

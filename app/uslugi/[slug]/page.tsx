@@ -9,20 +9,21 @@ import { PoolOfferCard } from "../../pool-offer-card";
 import { formatPoolPrice, poolOffer, poolOfferName, poolOfferVisitPrice } from "../../pool-offer";
 import { membershipGuides } from "../../article-navigation";
 import { SingleVsMembership } from "../../conversion";
+import { serviceSeo } from "../../service-seo";
 
 export function generateStaticParams() { return services.map((item) => ({ slug: item.slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const service = getService(slug); if (!service) return {};
-  return createPageMetadata({ title: slug === "abonementy" ? `Абонементы в бассейн Хабаровска: ${poolOfferVisitPrice} ₽ за визит` : service.title, description: service.description, path: `/uslugi/${service.slug}`, image: service.image });
+  return createPageMetadata({ title: serviceSeo[slug]?.metaTitle ?? service.title, description: service.description, path: `/uslugi/${service.slug}`, image: service.image });
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const service = getService(slug); if (!service) notFound();
-  return <ServiceView service={service} path={`/uslugi/${service.slug}`} crumbs={[{ label: "Главная", href: "/" }, { label: "Услуги", href: "/uslugi" }, { label: service.shortTitle }]} />;
+  return <ServiceView service={service} path={`/uslugi/${service.slug}`} crumbs={[{ label: "Главная", href: "/" }, { label: "Услуги", href: "/uslugi" }, { label: service.shortTitle }]} extra={serviceSeo[service.slug]?.extra} guides={serviceSeo[service.slug]?.guides} />;
 }
 
-export function ServiceView({ service, path, crumbs, extra }: { service: Service; path: string; crumbs: { label: string; href?: string }[]; extra?: { title: string; html: string }[] }) {
+export function ServiceView({ service, path, crumbs, extra, guides }: { service: Service; path: string; crumbs: { label: string; href?: string }[]; extra?: { title: string; html: string }[]; guides?: string[] }) {
   const slug = service.slug;
   const membership = slug === "abonementy";
   const schema = [
@@ -38,6 +39,7 @@ export function ServiceView({ service, path, crumbs, extra }: { service: Service
     {extra && <section className="content-sections landing-extra">{extra.map((section, index) => <article key={section.title}><span>0{service.sections.length + index + 1}</span><div><h2>{section.title}</h2><div dangerouslySetInnerHTML={{ __html: section.html }} /></div></article>)}</section>}
     <ServiceVisitDetails slug={service.slug} />
     {membership && <section className="related-articles"><div className="section-heading"><span className="section-kicker">Выберите под свой график</span><h2>Разбираем условия на примерах</h2></div><ArticleCards slugs={membershipGuides} limit={3} /></section>}
+    {guides && <section className="related-articles"><div className="section-heading"><span className="section-kicker">Перед визитом</span><h2>Полезно прочитать</h2></div><ArticleCards slugs={guides} limit={3} /></section>}
     <section className="faq-section"><div><span className="section-kicker">Короткие ответы</span><h2>Частые вопросы</h2></div><div>{service.faq.map((item) => <details key={item.q}><summary>{item.q}<span>+</span></summary><p>{item.a}</p></details>)}</div></section>
     <PageCta title={`Записаться: ${service.shortTitle.toLowerCase()}`} text="Оставьте удобный контакт. Администратор уточнит время, стоимость и ответит на вопросы." />
   </main><Footer /></>;

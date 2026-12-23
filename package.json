@@ -11,7 +11,7 @@
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
     "test": "npm run build && node --test tests/rendered-html.test.mjs && npm run test:unit",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern .wrangler",
-    "test:unit": "node --experimental-strip-types --test tests/attribution.test.mjs tests/lead-deduplication.test.mjs tests/promotion-expiry.test.mjs tests/seo-growth.test.mjs tests/seo-offer.test.mjs tests/seo-release.test.mjs"
+    "test:unit": "node --experimental-strip-types --test tests/attribution.test.mjs tests/lead-deduplication.test.mjs tests/promotion-expiry.test.mjs tests/seo-growth.test.mjs tests/seo-offer.test.mjs tests/seo-release.test.mjs tests/seo-commercial.test.mjs"
   },
   "dependencies": {
     "react": "19.2.6",
