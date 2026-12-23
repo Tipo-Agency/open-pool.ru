@@ -21,7 +21,7 @@ test("server-renders the finished pool homepage", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
   assert.match(html, /<html lang="ru">/);
-  assert.match(html, /<title>Открытый бассейн в Хабаровске \| Наутилус<\/title>/i);
+  assert.match(html, /<title>Открытый бассейн в Хабаровске: цены и часы работы \| Наутилус<\/title>/i);
   assert.match(html, /50 метров/);
   assert.match(html, /Подобрать абонемент/);
   assert.match(html, /Найдём ваш формат плавания/);
@@ -41,7 +41,7 @@ test("renders commercial and article routes with unique SEO metadata", async () 
   assert.equal(articleResponse.status, 200);
   const serviceHtml = await serviceResponse.text();
   const articleHtml = await articleResponse.text();
-  assert.match(serviceHtml, /<title>Абонементы в бассейн Хабаровска: 499 ₽ за визит \| Наутилус<\/title>/i);
+  assert.match(serviceHtml, /<title>Абонемент в бассейн в Хабаровске: 499 ₽ за визит \| Наутилус<\/title>/i);
   assert.match(serviceHtml, /https:\/\/schema\.org.*Service/);
   assert.match(articleHtml, /Как научиться плавать взрослому в Хабаровске/);
   assert.match(articleHtml, /https:\/\/schema\.org.*Article/);

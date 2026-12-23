@@ -51,7 +51,7 @@ export function Footer() {
         </div>
         <div>
           <strong>Плавание</strong>
-          {services.slice(0, 4).map((item) => <a key={item.slug} href={`/uslugi/${item.slug}`}>{item.shortTitle}</a>)}
+          {services.map((item) => <a key={item.slug} href={`/uslugi/${item.slug}`}>{item.shortTitle}</a>)}
         </div>
         <div>
           <strong>Информация</strong>

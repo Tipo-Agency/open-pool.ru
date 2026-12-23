@@ -1223,3 +1223,10 @@ h3 { letter-spacing: -.03em; }
   .booking-dialog .lead-form label { margin-bottom: 10px; }
   .booking-dialog .lead-form input:not([type="checkbox"]), .booking-dialog .lead-form select { height: 46px; }
 }
+
+/* Поисковая строка внутри H1 главной и блок о бассейне */
+.hero-line-key { display: block; margin-block-end: 1.1em; font-size: clamp(17px, 1.7vw, 26px); line-height: 1.2; letter-spacing: -.01em; text-transform: none; animation: hero-in .65s both ease-out; }
+.home-about-pool, .home-faq { width: min(1460px, calc(100% - 64px)); margin: 50px auto; }
+.home-about-pool a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 720px) { .hero-line-key { max-width: 11em; } .home-about-pool, .home-faq { width: calc(100% - 28px); margin-block: 28px; } }
+@media (prefers-reduced-motion: reduce) { .hero-line-key { animation: none; } }

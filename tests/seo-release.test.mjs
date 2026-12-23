@@ -57,7 +57,7 @@ test("new guides are linked, indexable and lead to the fully disclosed membershi
   }
 });
 test("legacy URLs redirect to exact equivalents while unknown URLs stay 404", async () => {
-  for (const [old,next] of [['/contacts','/kontakty'],['/schedule','/raspisanie'],['/services','/uslugi'],['/sevices','/uslugi'],['/sale','/ceny'],['/publichnaya-oferta/page','/publichnaya-oferta']]) {
+  for (const [old,next] of [['/contacts','/kontakty'],['/schedule','/raspisanie'],['/services','/uslugi'],['/sevices','/uslugi'],['/sale','/ceny'],['/news','/blog'],['/gallery','/galereya'],['/en/','/'],['/publichnaya-oferta/page','/publichnaya-oferta']]) {
     const res=await render(old+'?utm_source=test');
     assert.equal(res.status,301);assert.equal(res.headers.get('location'),'https://open-pool.ru'+next+'?utm_source=test');
   }

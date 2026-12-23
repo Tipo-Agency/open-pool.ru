@@ -6,7 +6,7 @@ import { Breadcrumbs, Footer, Header, PageCta } from "../components";
 import { images } from "../data";
 import { createPageMetadata } from "../seo";
 
-export const metadata: Metadata = createPageMetadata({ title: "О бассейне Наутилус", description: "Открытый 50-метровый бассейн в Хабаровске: 8 дорожек, вода +28 °C круглый год, баня, летний пляж и парковка.", path: "/o-basseyne" });
+export const metadata: Metadata = createPageMetadata({ title: "О бассейне «Наутилус» в Хабаровске", description: "Открытый 50-метровый бассейн в Хабаровске: 8 дорожек, вода +28 °C круглый год, баня, летний пляж и парковка.", path: "/o-basseyne" });
 
 export default function AboutPage() {
   return <><Header /><main className="inner-page"><Breadcrumbs items={[{ label: "Главная", href: "/" }, { label: "О бассейне" }]} />
